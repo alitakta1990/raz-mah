@@ -334,13 +334,14 @@ text-align:center;
 display:flex;
 align-items:center;
 justify-content:center;
-gap:18px;
+gap:22px;
 margin:28px auto 0;
-padding:17px 24px;
+padding:20px;
 width:100%;
-max-width:430px;
+max-width:520px;
+min-height:115px;
 border:1px solid #315d83;
-border-radius:14px;
+border-radius:16px;
 background:linear-gradient(135deg,#17263a,#101827);
 color:#eaf5ff;
 transition:.3s;
@@ -352,15 +353,14 @@ border-color:#26A5E4;
 box-shadow:0 8px 25px #26A5E433;
 }
 
-.telegram-contact img{
-width:90px;
-height:72px;
-object-fit:contain;
+.telegram-contact svg{
+width:95px;
+height:95px;
 flex-shrink:0;
 }
 
 .telegram-contact span{
-font-size:15px;
+font-size:17px;
 font-weight:700;
 color:#dceeff;
 }
@@ -431,16 +431,20 @@ nav{gap:9px}
 nav a{font-size:10px}
 .services{grid-template-columns:1fr}
 .features{grid-template-columns:1fr}
+
 .telegram-contact{
-gap:12px;
-padding:14px 12px;
+gap:15px;
+padding:16px 12px;
+min-height:105px;
 }
-.telegram-contact img{
-width:78px;
-height:65px;
+
+.telegram-contact svg{
+width:85px;
+height:85px;
 }
+
 .telegram-contact span{
-font-size:13px;
+font-size:14px;
 }
 }
 </style>
@@ -629,8 +633,9 @@ target="_blank"
 rel="noopener noreferrer"
 aria-label="ارتباط با کانال تلگرام راز ماه">
 
-<img src="https://cdn.simpleicons.org/telegram/26A5E4"
-alt="Telegram">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path fill="#26A5E4" d="M23.91 3.79L20.3 20.86c-.27 1.2-.98 1.5-1.98.93l-5.48-4.04-2.64 2.54c-.29.29-.53.53-1.09.53l.39-5.58L19.66 6.7c.43-.39-.09-.61-.66-.22L6.17 14.76.74 13.06c-1.18-.37-1.2-1.18.25-1.82L22.2 3.02c.99-.37 1.86.22 1.71.77z"/>
+</svg>
 
 <span>ارتباط با کانال تلگرام راز ماه</span>
 
