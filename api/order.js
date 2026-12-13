@@ -9,7 +9,8 @@ module.exports = async (req, res) => {
 
   try {
     const token = process.env.BOT_TOKEN;
-    const admins = (process.env.ADMIN_IDS || "")
+
+    const admins = (process.env.ADMIN_ID || "")
       .split(",")
       .map(id => id.trim())
       .filter(Boolean);
@@ -63,10 +64,12 @@ module.exports = async (req, res) => {
               parse_mode: "HTML"
             })
           }
-        ).then(async response => {
+        )
+        .then(async response => {
           const data = await response.json();
           return response.ok && data.ok;
-        }).catch(() => false)
+        })
+        .catch(() => false)
       )
     );
 
