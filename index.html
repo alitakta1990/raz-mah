@@ -79,8 +79,7 @@ text-align:center;
 justify-content:center;
 position:relative;
 overflow:hidden;
-background:
-radial-gradient(ellipse at 50% 30%,#402451 0%,#1b1028 40%,#0d0913 78%);
+background:radial-gradient(ellipse at 50% 30%,#402451 0%,#1b1028 40%,#0d0913 78%);
 }
 
 .hero:before{
@@ -136,6 +135,12 @@ transition:.3s;
 .btn:hover{
 transform:translateY(-3px);
 box-shadow:0 8px 25px #c59c4c33;
+}
+
+.btn:disabled{
+opacity:.6;
+cursor:wait;
+transform:none;
 }
 
 .btn-outline{
@@ -350,6 +355,29 @@ margin-top:8px;
 line-height:2;
 }
 
+#result{
+display:none;
+text-align:center;
+margin-top:20px;
+padding:15px;
+border-radius:10px;
+font-size:14px;
+}
+
+#result.success{
+display:block;
+color:#a7e6b2;
+background:#173020;
+border:1px solid #28633a;
+}
+
+#result.error{
+display:block;
+color:#ffaaaa;
+background:#351919;
+border:1px solid #713333;
+}
+
 .faq-list{
 max-width:750px;
 margin:auto;
@@ -452,6 +480,7 @@ nav a{font-size:10px}
 
 <section id="services">
 <div class="container">
+
 <div class="section-title">
 <small>OUR SERVICES</small>
 <h2>خدمات راز ماه</h2>
@@ -508,15 +537,18 @@ nav a{font-size:10px}
 
 <section class="about" id="about">
 <div class="container about-content">
+
 <div class="about-art">☾ ✨</div>
 
 <div class="about-text">
 <div class="eyebrow">ABOUT RAZE MAH</div>
 <h2>درباره راز ماه</h2>
+
 <p>
 راز ماه فضایی برای علاقه‌مندان به دنیای طالع‌بینی،
 فال‌های سنتی و آشنایی با متون معنوی است.
 </p>
+
 <p>
 هدف ما ارائه محتوایی جذاب، شفاف و محترمانه است.
 فال و طالع‌بینی جنبه سرگرمی دارند و مطالب سنتی
@@ -547,7 +579,7 @@ nav a{font-size:10px}
 <div class="section-title">
 <small>ONLINE REQUEST</small>
 <h2>ثبت درخواست</h2>
-<p>فرم زیر را تکمیل کنید تا درخواست خود را ارسال کنید.</p>
+<p>فرم زیر را تکمیل کنید تا درخواست شما ارسال شود.</p>
 </div>
 
 <div class="order-box">
@@ -601,9 +633,7 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 
 </form>
 
-<div id="result" style="display:none;text-align:center;margin-top:25px;color:#e5c783">
-درخواست شما ثبت شد.
-</div>
+<div id="result" role="status" aria-live="polite"></div>
 
 </div>
 </div>
@@ -611,6 +641,7 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 
 <section>
 <div class="container">
+
 <div class="section-title">
 <small>FAQ</small>
 <h2>سؤالات متداول</h2>
@@ -642,12 +673,14 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 <footer>
 <div class="container">
 <h3>راز ماه ☾</h3>
+
 <div class="footer-links">
 <a href="#home">خانه</a>
 <a href="#services">خدمات</a>
 <a href="#about">درباره ما</a>
 <a href="#order">ارتباط</a>
 </div>
+
 <p>© 2026 RAZE MAH - تمامی حقوق محفوظ است.</p>
 <p>این وب‌سایت صرفاً با هدف سرگرمی و معرفی محتوای فرهنگی و سنتی طراحی شده است.</p>
 </div>
@@ -662,26 +695,75 @@ behavior:'smooth'
 });
 }
 
-document.getElementById('orderForm').addEventListener('submit',function(e){
+document.getElementById('orderForm').addEventListener('submit',async function(e){
 
 e.preventDefault();
 
 const name=document.getElementById('name').value.trim();
 const phone=document.getElementById('phone').value.trim();
 const service=document.getElementById('service').value;
+const description=document.getElementById('description').value.trim();
+
+const button=this.querySelector('button[type="submit"]');
+const result=document.getElementById('result');
 
 if(!name || !phone || !service){
 alert('لطفاً اطلاعات ضروری را تکمیل کنید.');
 return;
 }
 
-document.getElementById('result').style.display='block';
+button.disabled=true;
+button.textContent='در حال ارسال درخواست...';
 
-document.getElementById('result').innerHTML=
-'درخواست شما ثبت شد ✨<br>'+
-'نام: '+name+'<br>'+
-'خدمت انتخابی: '+service+
-'<br><small>برای دریافت واقعی سفارش، باید سیستم ارسال اطلاعات به سرور متصل شود.</small>';
+result.className='';
+result.style.display='none';
+result.textContent='';
+
+try{
+
+const response=await fetch('/api/order',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+name:name,
+phone:phone,
+service:service,
+description:description
+})
+});
+
+let data={};
+
+try{
+data=await response.json();
+}catch(parseError){
+throw new Error('پاسخ سرور قابل خواندن نیست.');
+}
+
+if(!response.ok || data.success!==true){
+throw new Error(data.error || 'ارسال درخواست ناموفق بود.');
+}
+
+result.className='success';
+result.textContent='درخواست شما با موفقیت ارسال شد ✨';
+
+this.reset();
+
+}catch(error){
+
+console.error('Order error:',error);
+
+result.className='error';
+result.textContent='ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.';
+
+}finally{
+
+button.disabled=false;
+button.textContent='ثبت درخواست ✦';
+
+}
 
 });
 
