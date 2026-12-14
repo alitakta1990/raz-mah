@@ -5,9 +5,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b19">
-<title>راز ماه | دنیای فال و طالع‌بینی</title>
 
+<title>راز ماه | فال تاروت، فال قهوه، طالع‌بینی و تعبیر خواب</title>
+
+<meta name="description" content="به راز ماه خوش آمدید؛ دنیایی از فال تاروت، فال قهوه، طالع‌بینی، تعبیر خواب و آشنایی با دعاها و اذکار سنتی. درخواست خود را آنلاین ثبت کنید.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta name="googlebot" content="index, follow">
+
+<link rel="canonical" href="https://raz-mah.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="راز ماه">
+<meta property="og:title" content="راز ماه | دنیای فال و طالع‌بینی">
+<meta property="og:description" content="فال تاروت، فال قهوه، طالع‌بینی، تعبیر خواب و محتوای سنتی در راز ماه.">
+<meta property="og:url" content="https://raz-mah.vercel.app/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="راز ماه | فال و طالع‌بینی">
+<meta name="twitter:description" content="دنیای فال تاروت، فال قهوه، طالع‌بینی و تعبیر خواب.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "راز ماه",
+  "alternateName": "Raz Mah",
+  "url": "https://raz-mah.vercel.app/",
+  "inLanguage": "fa-IR",
+  "description": "وب‌سایت راز ماه با موضوع فال تاروت، فال قهوه، طالع‌بینی، تعبیر خواب و محتوای سنتی."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "راز ماه",
+  "url": "https://raz-mah.vercel.app/",
+  "description": "ارائه محتوای سرگرمی درباره فال، طالع‌بینی و سنت‌های فرهنگی."
+}
+</script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,7 +159,7 @@ margin:15px 0;
 .hero p{
 color:#d0c2d9;
 font-size:16px;
-max-width:580px;
+max-width:620px;
 margin:0 auto 30px;
 }
 
@@ -453,8 +497,8 @@ nav a{font-size:10px}
 
 <header>
 <div class="container nav">
-<a href="#" class="logo">راز <span>ماه ☾</span></a>
-<nav>
+<a href="#home" class="logo">راز <span>ماه ☾</span></a>
+<nav aria-label="منوی اصلی">
 <a href="#home">خانه</a>
 <a href="#services">خدمات</a>
 <a href="#about">درباره ما</a>
@@ -468,11 +512,15 @@ nav a{font-size:10px}
 <section class="hero" id="home">
 <div class="hero-content">
 <div class="eyebrow">✦ به دنیای رازهای پنهان خوش آمدید ✦</div>
-<h1>سفری به دنیای <span>اسرار و ستارگان</span></h1>
+
+<h1>دنیای <span>فال و طالع‌بینی</span> در راز ماه</h1>
+
 <p>
-از دنیای فال و طالع‌بینی تا آشنایی با دعاها و اذکار سنتی؛
-اینجا فضایی برای شناخت سنت‌ها، نمادها و دنیای معنوی است.
+در راز ماه با دنیای فال تاروت، فال قهوه، طالع‌بینی،
+تعبیر خواب و دعاها و اذکار سنتی آشنا شوید.
+درخواست خود را به‌صورت آنلاین ثبت کنید.
 </p>
+
 <a href="#services" class="btn">مشاهده خدمات</a>
 <a href="#order" class="btn btn-outline">ثبت درخواست</a>
 </div>
@@ -483,8 +531,8 @@ nav a{font-size:10px}
 
 <div class="section-title">
 <small>OUR SERVICES</small>
-<h2>خدمات راز ماه</h2>
-<p>مجموعه‌ای از خدمات سرگرمی و محتوای سنتی</p>
+<h2>خدمات فال و طالع‌بینی راز ماه</h2>
+<p>آشنایی با فال‌های سنتی و محتوای سرگرمی و فرهنگی</p>
 </div>
 
 <div class="services">
@@ -493,42 +541,42 @@ nav a{font-size:10px}
 <div class="service-icon">🔮</div>
 <h3>فال تاروت</h3>
 <p>آشنایی سرگرم‌کننده با نمادها و مفاهیم کارت‌های تاروت.</p>
-<button onclick="chooseService('فال تاروت')">ثبت درخواست</button>
+<button type="button" onclick="chooseService('فال تاروت')">ثبت درخواست</button>
 </div>
 
 <div class="service-card">
 <div class="service-icon">☕</div>
 <h3>فال قهوه</h3>
-<p>بررسی نمادها و نقش‌های فنجان قهوه در سنت فال‌گیری.</p>
-<button onclick="chooseService('فال قهوه')">ثبت درخواست</button>
+<p>آشنایی با نقش‌ها و نمادهای فنجان قهوه در سنت فال‌گیری.</p>
+<button type="button" onclick="chooseService('فال قهوه')">ثبت درخواست</button>
 </div>
 
 <div class="service-card">
 <div class="service-icon">🌙</div>
 <h3>طالع‌بینی</h3>
 <p>آشنایی با نمادهای ماه تولد و طالع‌بینی سنتی.</p>
-<button onclick="chooseService('طالع‌بینی')">ثبت درخواست</button>
+<button type="button" onclick="chooseService('طالع‌بینی')">ثبت درخواست</button>
 </div>
 
 <div class="service-card">
 <div class="service-icon">📜</div>
 <h3>تعبیر خواب</h3>
 <p>آشنایی با تعبیرهای سنتی و نمادهای رایج در خواب.</p>
-<button onclick="chooseService('تعبیر خواب')">ثبت درخواست</button>
+<button type="button" onclick="chooseService('تعبیر خواب')">ثبت درخواست</button>
 </div>
 
 <div class="service-card">
 <div class="service-icon">🕯️</div>
 <h3>دعا و اذکار سنتی</h3>
 <p>معرفی دعاها، اذکار و متون مذهبی با توضیحات فرهنگی.</p>
-<button onclick="chooseService('دعا و اذکار سنتی')">ثبت درخواست</button>
+<button type="button" onclick="chooseService('دعا و اذکار سنتی')">ثبت درخواست</button>
 </div>
 
 <div class="service-card">
 <div class="service-icon">✨</div>
 <h3>مشاوره محتوای معنوی</h3>
 <p>آشنایی با سنت‌ها، باورها و متون معنوی و تاریخی.</p>
-<button onclick="chooseService('مشاوره محتوای معنوی')">ثبت درخواست</button>
+<button type="button" onclick="chooseService('مشاوره محتوای معنوی')">ثبت درخواست</button>
 </div>
 
 </div>
@@ -538,15 +586,22 @@ nav a{font-size:10px}
 <section class="about" id="about">
 <div class="container about-content">
 
-<div class="about-art">☾ ✨</div>
+<div class="about-art" aria-hidden="true">☾ ✨</div>
 
 <div class="about-text">
 <div class="eyebrow">ABOUT RAZE MAH</div>
-<h2>درباره راز ماه</h2>
+
+<h2>درباره سایت راز ماه</h2>
 
 <p>
-راز ماه فضایی برای علاقه‌مندان به دنیای طالع‌بینی،
-فال‌های سنتی و آشنایی با متون معنوی است.
+راز ماه فضایی برای علاقه‌مندان به دنیای فال،
+طالع‌بینی، نمادهای سنتی و آشنایی با متون معنوی است.
+</p>
+
+<p>
+در این وب‌سایت می‌توانید با موضوعاتی مانند فال تاروت،
+فال قهوه، طالع‌بینی، تعبیر خواب و دعاها و اذکار سنتی
+آشنا شوید و درخواست خود را به‌صورت آنلاین ثبت کنید.
 </p>
 
 <p>
@@ -578,7 +633,7 @@ nav a{font-size:10px}
 
 <div class="section-title">
 <small>ONLINE REQUEST</small>
-<h2>ثبت درخواست</h2>
+<h2>ثبت آنلاین درخواست در راز ماه</h2>
 <p>فرم زیر را تکمیل کنید تا درخواست شما ارسال شود.</p>
 </div>
 
@@ -587,18 +642,18 @@ nav a{font-size:10px}
 <form id="orderForm">
 
 <div class="form-group">
-<label>نام و نام خانوادگی</label>
-<input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+<label for="name">نام و نام خانوادگی</label>
+<input type="text" id="name" name="name" placeholder="نام خود را وارد کنید" autocomplete="name" required>
 </div>
 
 <div class="form-group">
-<label>شماره تماس</label>
-<input type="tel" id="phone" placeholder="شماره تماس" required>
+<label for="phone">شماره تماس</label>
+<input type="tel" id="phone" name="phone" placeholder="شماره تماس" autocomplete="tel" inputmode="tel" required>
 </div>
 
 <div class="form-group">
-<label>انتخاب خدمت</label>
-<select id="service" required>
+<label for="service">انتخاب خدمت</label>
+<select id="service" name="service" required>
 <option value="">یک خدمت انتخاب کنید</option>
 <option>فال تاروت</option>
 <option>فال قهوه</option>
@@ -610,8 +665,8 @@ nav a{font-size:10px}
 </div>
 
 <div class="form-group">
-<label>توضیحات درخواست</label>
-<textarea id="description" placeholder="توضیحات خود را بنویسید..."></textarea>
+<label for="description">توضیحات درخواست</label>
+<textarea id="description" name="description" placeholder="توضیحات خود را بنویسید..."></textarea>
 </div>
 
 <button class="btn" type="submit">ثبت درخواست ✦</button>
@@ -624,7 +679,7 @@ nav a{font-size:10px}
 href="https://t.me/Raazmaah"
 target="_blank"
 rel="noopener noreferrer">
-https://t.me/Raazmaah ارتباط با کانال تلگرام
+ارتباط با کانال تلگرام راز ماه
 </a>
 
 <p class="telegram-guide">
@@ -639,12 +694,12 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 </div>
 </section>
 
-<section>
+<section id="faq">
 <div class="container">
 
 <div class="section-title">
 <small>FAQ</small>
-<h2>سؤالات متداول</h2>
+<h2>سؤالات متداول درباره فال و طالع‌بینی</h2>
 </div>
 
 <div class="faq-list">
@@ -656,7 +711,17 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 
 <details>
 <summary>آیا امکان ثبت درخواست آنلاین وجود دارد؟</summary>
-<p>بله. می‌توانید از طریق فرم ثبت درخواست، خدمت موردنظر خود را انتخاب کنید.</p>
+<p>بله. می‌توانید از طریق فرم ثبت درخواست در سایت راز ماه، خدمت موردنظر خود را انتخاب کنید.</p>
+</details>
+
+<details>
+<summary>فال تاروت چیست؟</summary>
+<p>تاروت مجموعه‌ای از کارت‌های نمادین است که در سنت‌های مختلف برای تفسیر و سرگرمی استفاده می‌شود.</p>
+</details>
+
+<details>
+<summary>فال قهوه چگونه انجام می‌شود؟</summary>
+<p>فال قهوه یکی از روش‌های سنتی نمادخوانی نقش‌های باقی‌مانده در فنجان قهوه است و جنبه سرگرمی دارد.</p>
 </details>
 
 <details>
@@ -672,17 +737,20 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 
 <footer>
 <div class="container">
+
 <h3>راز ماه ☾</h3>
 
 <div class="footer-links">
 <a href="#home">خانه</a>
 <a href="#services">خدمات</a>
 <a href="#about">درباره ما</a>
-<a href="#order">ارتباط</a>
+<a href="#order">ثبت درخواست</a>
 </div>
 
 <p>© 2026 RAZE MAH - تمامی حقوق محفوظ است.</p>
+
 <p>این وب‌سایت صرفاً با هدف سرگرمی و معرفی محتوای فرهنگی و سنتی طراحی شده است.</p>
+
 </div>
 </footer>
 
@@ -690,6 +758,7 @@ https://t.me/Raazmaah ارتباط با کانال تلگرام
 
 function chooseService(service){
 document.getElementById('service').value=service;
+
 document.getElementById('order').scrollIntoView({
 behavior:'smooth'
 });
