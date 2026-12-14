@@ -193,7 +193,6 @@ display:flex;justify-content:center;gap:20px;
 margin:15px 0;font-size:12px;
 }
 
-/* دکمه شناور مطالب آموزشی */
 .education-float{
 position:fixed;left:18px;bottom:20px;z-index:500;
 background:linear-gradient(135deg,#e8ca85,#b78c43);
@@ -202,7 +201,6 @@ padding:13px 20px;font-size:14px;font-weight:800;
 box-shadow:0 5px 25px #0008;cursor:pointer;
 }
 
-/* پنجره مطالب آموزشی */
 .education-overlay{
 display:none;position:fixed;inset:0;z-index:1000;
 background:#000b;align-items:center;justify-content:center;
@@ -326,35 +324,30 @@ nav a{font-size:10px}
 <p>آشنایی سرگرم‌کننده با نمادها و مفاهیم کارت‌های تاروت.</p>
 <button type="button" onclick="chooseService('فال تاروت')">ثبت درخواست</button>
 </div>
-
 <div class="service-card">
 <div class="service-icon">☕</div>
 <h3>فال قهوه</h3>
 <p>آشنایی با نقش‌ها و نمادهای فنجان قهوه در سنت فال‌گیری.</p>
 <button type="button" onclick="chooseService('فال قهوه')">ثبت درخواست</button>
 </div>
-
 <div class="service-card">
 <div class="service-icon">🌙</div>
 <h3>طالع‌بینی</h3>
 <p>آشنایی با نمادهای ماه تولد و طالع‌بینی سنتی.</p>
 <button type="button" onclick="chooseService('طالع‌بینی')">ثبت درخواست</button>
 </div>
-
 <div class="service-card">
 <div class="service-icon">📜</div>
 <h3>تعبیر خواب</h3>
 <p>آشنایی با تعبیرهای سنتی و نمادهای رایج در خواب.</p>
 <button type="button" onclick="chooseService('تعبیر خواب')">ثبت درخواست</button>
 </div>
-
 <div class="service-card">
 <div class="service-icon">🕯️</div>
 <h3>دعا و اذکار سنتی</h3>
 <p>معرفی دعاها، اذکار و متون مذهبی با توضیحات فرهنگی.</p>
 <button type="button" onclick="chooseService('دعا و اذکار سنتی')">ثبت درخواست</button>
 </div>
-
 <div class="service-card">
 <div class="service-icon">✨</div>
 <h3>مشاوره محتوای معنوی</h3>
@@ -401,20 +394,16 @@ nav a{font-size:10px}
 <h2>ثبت آنلاین درخواست در راز ماه</h2>
 <p>فرم زیر را تکمیل کنید تا درخواست شما ارسال شود.</p>
 </div>
-
 <div class="order-box">
 <form id="orderForm">
-
 <div class="form-group">
 <label for="name">نام و نام خانوادگی</label>
 <input type="text" id="name" name="name" placeholder="نام خود را وارد کنید" autocomplete="name" required>
 </div>
-
 <div class="form-group">
 <label for="phone">شماره تماس</label>
 <input type="tel" id="phone" name="phone" placeholder="شماره تماس" autocomplete="tel" inputmode="tel" required>
 </div>
-
 <div class="form-group">
 <label for="service">انتخاب خدمت</label>
 <select id="service" name="service" required>
@@ -427,25 +416,20 @@ nav a{font-size:10px}
 <option>مشاوره محتوای معنوی</option>
 </select>
 </div>
-
 <div class="form-group">
 <label for="description">توضیحات درخواست</label>
 <textarea id="description" name="description" placeholder="توضیحات خود را بنویسید..."></textarea>
 </div>
-
 <button class="btn" type="submit">ثبت درخواست ✦</button>
-
 <p class="notice">
 با ثبت درخواست، اطلاعات تماس شما برای پیگیری همین درخواست به مدیران سایت ارسال می‌شود.
 </p>
-
 <a class="telegram-link" href="https://t.me/Raazmaah" target="_blank" rel="noopener noreferrer">
 ارتباط با کانال تلگرام راز ماه
 </a>
 <p class="telegram-guide">
 اگر ساکن ایران هستید، لطفاً با فیلترشکن وارد شوید.
 </p>
-
 </form>
 <div id="result" role="status" aria-live="polite"></div>
 </div>
@@ -458,7 +442,6 @@ nav a{font-size:10px}
 <small>FAQ</small>
 <h2>سؤالات متداول درباره فال و طالع‌بینی</h2>
 </div>
-
 <div class="faq-list">
 <details>
 <summary>آیا فال‌ها آینده را به صورت قطعی مشخص می‌کنند؟</summary>
@@ -500,12 +483,10 @@ nav a{font-size:10px}
 </div>
 </footer>
 
-<!-- دکمه شناور مطالب آموزشی -->
 <button class="education-float" type="button" onclick="openEducation()">
 📚 مطالب آموزشی
 </button>
 
-<!-- پنجره مطالب آموزشی -->
 <div class="education-overlay" id="educationOverlay" onclick="overlayClick(event)">
 <div class="education-window" role="dialog" aria-modal="true" aria-label="مطالب آموزشی">
 
@@ -513,14 +494,21 @@ nav a{font-size:10px}
 
 <div id="educationList">
 <h2 class="education-heading">📚 مطالب آموزشی راز ماه</h2>
-<button class="education-item" type="button" onclick="showAbjadArticle()">
+
+<button class="education-item" type="button" onclick="showArticle('abjadArticle')">
 🌙 آموزش سازگاری ازدواج به روش ابجد
 </button>
+
+<button class="education-item" type="button" onclick="showArticle('quranArticle')">
+📖 تفأل به قرآن در مقابل استخاره
+</button>
+
 <p style="text-align:center;color:#b5a8bf;font-size:12px;margin-top:20px">
 آموزش‌های جدید در آینده به این بخش اضافه خواهند شد.
 </p>
 </div>
 
+<!-- آموزش اول: ابجد -->
 <article class="education-article" id="abjadArticle">
 <button class="education-back" type="button" onclick="backToEducation()">← بازگشت به مطالب آموزشی</button>
 
@@ -538,18 +526,12 @@ nav a{font-size:10px}
 </p>
 
 <div class="education-image-wrap">
-<img
-class="education-image"
+<img class="education-image"
 src="/IMG_20261214_160923_617.jpg"
 alt="جدول ارزش عددی حروف ابجد"
 title="جدول ارزش عددی حروف ابجد"
 loading="eager"
-decoding="async"
-onerror="this.alt='تصویر جدول ابجد بارگذاری نشد';this.style.display='none';document.getElementById('imageError').style.display='block';"
->
-<p id="imageError" style="display:none;color:#ffaaaa;text-align:center">
-تصویر جدول بارگذاری نشد. لطفاً صفحه را دوباره بارگذاری کنید.
-</p>
+decoding="async">
 </div>
 
 <p class="step-title">مرحله دوم: جمع کردن امتیازها</p>
@@ -565,18 +547,12 @@ onerror="this.alt='تصویر جدول ابجد بارگذاری نشد';this.st
 در این روش سنتی، برای باقی‌مانده‌ها تعبیرهای نمادین زیر نقل می‌شود:
 </p>
 
-<p>
-<strong style="color:#d8b46a">باقی‌مانده ۱ یا ۳:</strong>
-در برخی روایت‌ها به‌عنوان سازگاری بیشتر تعبیر می‌شود.
-</p>
-<p>
-<strong style="color:#d8b46a">باقی‌مانده ۲ یا ۴:</strong>
-در برخی روایت‌ها به‌عنوان احتمال اختلاف تعبیر می‌شود.
-</p>
-<p>
-<strong style="color:#d8b46a">باقی‌مانده صفر:</strong>
-در بعضی روایت‌ها به مخالفت احتمالی بزرگ‌ترها نسبت داده می‌شود.
-</p>
+<p><strong style="color:#d8b46a">باقی‌مانده ۱ یا ۳:</strong>
+در برخی روایت‌ها به‌عنوان سازگاری بیشتر تعبیر می‌شود.</p>
+<p><strong style="color:#d8b46a">باقی‌مانده ۲ یا ۴:</strong>
+در برخی روایت‌ها به‌عنوان احتمال اختلاف تعبیر می‌شود.</p>
+<p><strong style="color:#d8b46a">باقی‌مانده صفر:</strong>
+در بعضی روایت‌ها به مخالفت احتمالی بزرگ‌ترها نسبت داده می‌شود.</p>
 
 <div class="education-note">
 <strong>یک نکته ریاضی:</strong>
@@ -587,6 +563,52 @@ onerror="this.alt='تصویر جدول ابجد بارگذاری نشد';this.st
 <strong>توجه:</strong>
 این روش صرفاً یک باور سنتی و نمادین است و پشتوانه علمی برای سنجش موفقیت ازدواج یا پیش‌بینی آینده رابطه ندارد. انتخاب شریک زندگی بهتر است بر پایه شناخت، گفت‌وگو، احترام متقابل و بررسی ارزش‌ها و اهداف مشترک باشد.
 </div>
+
+<button class="education-back" type="button" onclick="backToEducation()">← بازگشت به مطالب آموزشی</button>
+</article>
+
+<!-- آموزش دوم: تفأل به قرآن -->
+<article class="education-article" id="quranArticle">
+<button class="education-back" type="button" onclick="backToEducation()">← بازگشت به مطالب آموزشی</button>
+
+<h3>تفأل به قرآن در مقابل استخاره</h3>
+
+<div class="education-image-wrap">
+<img
+class="education-image"
+src="/IMG_20261214_171923_495.jpg"
+alt="تصویر آموزش تفأل به قرآن"
+title="تفأل به قرآن در مقابل استخاره"
+loading="eager"
+decoding="async"
+>
+</div>
+
+<p><strong style="color:#d8b46a">۱. تفاوت تفأل و استخاره</strong></p>
+
+<p>تفأل به قرآن: پیش‌بینی خوش‌بینانه درباره آینده (مثل عاقبت یک کار یا شفای بیمار) با استفاده از آیات.</p>
+
+<p>استخاره: مشورت با خداوند برای تصمیم‌گیری در مورد «انجام دادن» یا «ترک کردن» یک کار مشخص.</p>
+
+<p class="step-title">۲. روش صحیح تفأل (بر اساس روایات):</p>
+
+<p>قرائت ۳ بار سوره اخلاص و ۳ بار صلوات.</p>
+
+<p>خواندن دعای مخصوص: «اللَّهُمَّ إِنِّی تَفَأَّلْتُ بِکِتَابِکَ وَ تَوَکَّلْتُ عَلَيْکَ فَأَرِنِی مِنْ كِتَابِکَ مَا هُوَ الْمَکْتُومُ مِنْ سِرِّکَ الْمَکْنُونِ فِی غَيْبِک»</p>
+
+<p>باز کردن قرآن و خواندن پاسخ از سطر اول صفحه اول.</p>
+
+<p class="step-title">۳. بحث حکم شرعی (چالش‌های علمی):</p>
+
+<p>دیدگاه ممنوعیت: برخی علما (مانند آیت‌الله مکارم شیرازی) و برخی روایات، تفأل را غیرمعتبر یا مکروه می‌دانند.</p>
+
+<p>توجیه عالمان: مخالفانِ نهیِ تفأل می‌گویند:</p>
+
+<p>سندِ روایاتِ ممنوع‌کننده، ضعیف است.</p>
+
+<p>نهیِ موجود، از باب «کراهت» است نه «حرمت».</p>
+
+<p>هدف از نهی، جلوگیری از بدبینی به آیات قرآن در صورت دریافت پاسخ منفی است.</p>
 
 <button class="education-back" type="button" onclick="backToEducation()">← بازگشت به مطالب آموزشی</button>
 </article>
@@ -604,7 +626,9 @@ document.getElementById('order').scrollIntoView({behavior:'smooth'});
 function openEducation(){
 document.getElementById('educationOverlay').classList.add('open');
 document.getElementById('educationList').style.display='block';
-document.getElementById('abjadArticle').classList.remove('active');
+document.querySelectorAll('.education-article').forEach(function(article){
+article.classList.remove('active');
+});
 document.body.style.overflow='hidden';
 }
 
@@ -619,14 +643,21 @@ closeEducation();
 }
 }
 
-function showAbjadArticle(){
+function showArticle(articleId){
 document.getElementById('educationList').style.display='none';
-document.getElementById('abjadArticle').classList.add('active');
+document.querySelectorAll('.education-article').forEach(function(article){
+article.classList.remove('active');
+});
+document.getElementById(articleId).classList.add('active');
+document.querySelector('.education-window').scrollTop=0;
 }
 
 function backToEducation(){
-document.getElementById('abjadArticle').classList.remove('active');
+document.querySelectorAll('.education-article').forEach(function(article){
+article.classList.remove('active');
+});
 document.getElementById('educationList').style.display='block';
+document.querySelector('.education-window').scrollTop=0;
 }
 
 document.addEventListener('keydown',function(event){
